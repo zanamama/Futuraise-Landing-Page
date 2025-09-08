@@ -1,0 +1,518 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Futuraise | The AI Clarity Engine for Business Growth</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    /* Global Styles */
+    :root {
+      --primary-purple: #6C3BFF;
+      --primary-purple-light: #F0ECFF;
+      --dark-gray: #1F2937;
+      --white: #FFFFFF;
+      --text-gray: #4B5563;
+      --transition: all 0.3s ease;
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Inter', sans-serif;
+      background-color: var(--white);
+      color: var(--dark-gray);
+      line-height: 1.6;
+    }
+
+    .container {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 0 1.5rem;
+    }
+
+    h1, h2, h3 {
+      font-weight: 700;
+      color: var(--dark-gray);
+    }
+
+    h1 {
+      font-size: 2.8rem;
+      margin-bottom: 1rem;
+      line-height: 1.2;
+      text-align: center;
+    }
+
+    h2 {
+      font-size: 2rem;
+      margin-bottom: 1.2rem;
+      text-align: center;
+    }
+
+    h3 {
+      font-size: 1.3rem;
+      margin-bottom: 0.8rem;
+      color: var(--primary-purple);
+    }
+
+    p {
+      font-size: 1rem;
+      margin-bottom: 1rem;
+      color: var(--text-gray);
+    }
+
+    a {
+      text-decoration: none;
+      color: inherit;
+      cursor: pointer;
+    }
+
+    /* Button */
+    .btn {
+      display: inline-block;
+      padding: 0.8rem 1.8rem;
+      background: var(--primary-purple);
+      color: white;
+      border-radius: 8px;
+      font-weight: 600;
+      font-size: 1.05rem;
+      transition: var(--transition);
+      cursor: pointer;
+      box-shadow: 0 4px 12px rgba(108, 59, 255, 0.25);
+    }
+
+    .btn:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 6px 16px rgba(108, 59, 255, 0.35);
+    }
+
+    /* Header */
+    header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 1rem 0;
+      position: sticky;
+      top: 0;
+      background: white;
+      z-index: 100;
+      box-shadow: 0 1px 8px rgba(0, 0, 0, 0.08);
+    }
+
+    .logo {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 1.5rem;
+      font-weight: 700;
+      color: var(--primary-purple);
+    }
+
+    .logo img {
+      width: 40px;
+      height: 40px;
+    }
+
+    /* Section Padding */
+    section {
+      padding: 3.5rem 0;
+    }
+
+    /* Hover Effect: Background turns light purple */
+    .hover-box {
+      background: white;
+      padding: 1.5rem;
+      border-radius: 12px;
+      box-shadow: 0 3px 10px rgba(0, 0, 0, 0.06);
+      transition: var(--transition);
+    }
+
+    .hover-box:hover {
+      background: var(--primary-purple-light);
+      transform: translateY(-4px);
+      box-shadow: 0 8px 20px rgba(108, 59, 255, 0.12);
+    }
+
+    /* Hero Section */
+    .hero {
+      text-align: center;
+      position: relative;
+    }
+
+    .hero p {
+      max-width: 700px;
+      margin: 0 auto 1.5rem;
+      font-size: 1.05rem;
+      color: var(--text-gray);
+    }
+
+    .hero .btn {
+      margin-bottom: 1.2rem;
+    }
+
+    .qr-section {
+      display: flex;
+      justify-content: center;
+      gap: 1rem;
+      margin-top: 0.8rem;
+      flex-wrap: wrap;
+    }
+
+    .qr-code {
+      width: 80px;
+      height: 80px;
+      background: #f3f4f6;
+      border-radius: 8px;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      font-size: 0.8rem;
+      color: #6B7280;
+    }
+
+    .badge-container {
+      display: flex;
+      justify-content: center;
+      gap: 1rem;
+      margin-top: 0.6rem;
+      flex-wrap: wrap;
+    }
+
+    .badge {
+      width: 90px;
+      height: 30px;
+      background: #f3f4f6;
+      border-radius: 6px;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      font-size: 0.75rem;
+      color: #6B7280;
+    }
+
+    /* Features Grid */
+    .grid-2x2 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 1.5rem;
+      margin-top: 1.5rem;
+    }
+
+    /* Stats Section */
+    .stats {
+      background: var(--primary-purple-light);
+      text-align: center;
+    }
+
+    .stats ul {
+      list-style: none;
+      margin: 1.5rem auto;
+      padding: 0;
+      max-width: 700px;
+      font-size: 1.05rem;
+      color: var(--text-gray);
+    }
+
+    .stats li {
+      margin: 1rem 0;
+      font-weight: 500;
+    }
+
+    /* Final CTA */
+    .final-cta {
+      background: linear-gradient(135deg, var(--primary-purple), #5a2ce0);
+      color: white;
+      text-align: center;
+      padding: 3.5rem 0;
+    }
+
+    .final-cta h2 {
+      color: white;
+      font-size: 2rem;
+      margin-bottom: 0.8rem;
+    }
+
+    .final-cta p {
+      color: rgba(255, 255, 255, 0.9);
+      max-width: 600px;
+      margin: 0 auto 1.2rem;
+      font-size: 1.05rem;
+    }
+
+    .final-cta .btn {
+      background: white;
+      color: var(--primary-purple);
+      font-weight: 700;
+      margin-bottom: 0.8rem;
+    }
+
+    .final-cta .btn:hover {
+      background: #f3f4f6;
+      transform: translateY(-2px);
+    }
+
+    .final-cta .qr-code,
+    .final-cta .badge {
+      background: rgba(255, 255, 255, 0.1);
+      color: white;
+    }
+
+    /* Footer */
+    footer {
+      padding: 2rem 0;
+      background: #f9fafb;
+      text-align: center;
+      border-top: 1px solid #e5e7eb;
+      font-size: 0.95rem;
+    }
+
+    .footer-content {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 2rem;
+      margin-bottom: 1rem;
+    }
+
+    .footer-logo {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .footer-links {
+      display: flex;
+      gap: 1.5rem;
+    }
+
+    .footer-links a {
+      color: #6B7280;
+      font-weight: 500;
+    }
+
+    .copyright {
+      color: #6B7280;
+    }
+
+    /* Modal Overlay */
+    .modal-overlay {
+      display: none;
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: rgba(0, 0, 0, 0.6);
+      z-index: 1000;
+      justify-content: center;
+      align-items: center;
+    }
+
+    .modal {
+      background: white;
+      width: 90%;
+      max-width: 500px;
+      border-radius: 12px;
+      padding: 2rem;
+      text-align: center;
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+    }
+
+    .modal h3 {
+      color: var(--dark-gray);
+      margin-bottom: 0.8rem;
+    }
+
+    .modal p {
+      color: var(--text-gray);
+      margin-bottom: 1.2rem;
+      font-size: 1rem;
+    }
+
+    .modal-btn {
+      background: var(--primary-purple);
+      color: white;
+      padding: 0.8rem 1.5rem;
+      border-radius: 8px;
+      font-weight: 600;
+      display: inline-block;
+      transition: var(--transition);
+    }
+
+    .modal-btn:hover {
+      background: #5a2ce0;
+      transform: translateY(-2px);
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Header -->
+  <header>
+    <a href="#" class="logo">
+      <img src="favicon - Getfuturaise - Futuraise.png" alt="Futuraise Logo" />
+      <span>Futuraise</span>
+    </a>
+  </header>
+
+  <!-- Hero Section -->
+  <section class="hero">
+    <div class="container">
+      <h1>Stop Wasting Time on Repetitive Work. Start Automating Smarter.</h1>
+      <p>Futuraise acts like a personal AI consultant in your pocket. Download the app, tell it what you do every day, and get instant clarity on what to automate, how much time you’ll save, and step-by-step blueprints to make it real.</p>
+      <a href="#" class="btn" id="downloadBtn">🚀 Download the App</a>
+      <div class="qr-section">
+        <div class="qr-code">iOS QR</div>
+        <div class="qr-code">Android QR</div>
+      </div>
+      <div class="badge-container">
+        <div class="badge">App Store</div>
+        <div class="badge">Google Play</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Problem Statement -->
+  <section>
+    <div class="container">
+      <div class="hover-box">
+        <h2>The Hidden Cost of Repetition</h2>
+        <p>Every day, small and midsize businesses waste countless hours on repetitive, manual tasks — from data entry to scheduling, reporting, and outreach. These hours add up, eating into growth and profitability. Most leaders know automation could help, but don’t know where to start.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Features -->
+  <section>
+    <div class="container">
+      <h2>What You’ll Get With Futuraise</h2>
+      <div class="grid-2x2">
+        <div class="hover-box">
+          <h3>Personalized Automation Advice</h3>
+          <p>Tell Futuraise about your workflows, and get tailored recommendations in minutes.</p>
+        </div>
+        <div class="hover-box">
+          <h3>Time & Cost Savings</h3>
+          <p>See exactly how much repetitive work can be automated — and how much you’ll save.</p>
+        </div>
+        <div class="hover-box">
+          <h3>Blueprints That Just Work</h3>
+          <p>Pre-built automations with n8n + Make.com that you can launch instantly.</p>
+        </div>
+        <div class="hover-box">
+          <h3>Clarity to Action</h3>
+          <p>No more vague AI hype. Futuraise turns your tasks into a clear roadmap for ROI.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Proof (Stats) -->
+  <section class="stats">
+    <div class="container">
+      <h2>The Numbers Don’t Lie</h2>
+      <ul>
+        <li>U.S. workers spend an average of <strong>520 hours per year</strong> on repetitive tasks like email, data entry, and scheduling (Capterra, 2023).</li>
+        <li><strong>60%</strong> of small business owners say automation would save them time, but only <strong>1 in 5</strong> have implemented it (Zapier SMB Report, 2022).</li>
+        <li>Companies that automate see an average <strong>30% cost reduction</strong> in targeted processes (McKinsey, 2023).</li>
+      </ul>
+      <p>Most businesses know they’re wasting time. The smartest leaders take the next step.</p>
+      <a href="#" class="btn" id="downloadBtnStats">👉 Download Futuraise to see where you’re losing hours — and how to get them back.</a>
+    </div>
+  </section>
+
+  <!-- Founder Authority -->
+  <section>
+    <div class="container">
+      <div class="hover-box">
+        <h2>Built by Automation Specialists</h2>
+        <p>We’ve spent years building n8n and Make.com workflows that save companies real money. Futuraise brings that same expertise into a simple, AI-powered experience anyone can use.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Final CTA -->
+  <section class="final-cta">
+    <div class="container">
+      <h2>Clarity Starts Here</h2>
+      <p>Don’t stay stuck in manual mode. Get personalized recommendations on what to automate — and start saving hours every week.</p>
+      <a href="#" class="btn" id="downloadBtnBottom">🚀 Download the App</a>
+      <div class="qr-section">
+        <div class="qr-code">iOS QR</div>
+        <div class="qr-code">Android QR</div>
+      </div>
+      <div class="badge-container">
+        <div class="badge">App Store</div>
+        <div class="badge">Google Play</div>
+      </div>
+      <p style="margin-top: 1.2rem; color: rgba(255,255,255,0.9);">or <a href="https://cal.com/the-salary-coaches-dax8ar/15min" target="_blank" style="color: white; text-decoration: underline;">📞 Schedule a call with our team</a></p>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer>
+    <div class="container">
+      <div class="footer-content">
+        <div class="footer-logo">
+          <link rel="icon" href="favicon - Getfuturaise - Futuraise.png" sizes="any">
+          <span>Futuraise</span>
+        </div>
+        <div class="footer-links">
+          <a href="pricing.html">Pricing</a>
+          <a href="privacy.html">Privacy Policy</a>
+        </div>
+      </div>
+      <div class="copyright">
+        © 2025 Futuraise. All rights reserved.
+      </div>
+    </div>
+  </footer>
+
+  <!-- Modal Popup -->
+  <div class="modal-overlay" id="modal">
+    <div class="modal">
+      <h3>Coming Soon, but we're still in business!</h3>
+      <p>Schedule a call with us to learn how Futuraise can help your team scale automation — today.</p>
+      <a href="https://cal.com/the-salary-coaches-dax8ar/15min" target="_blank" class="modal-btn">Schedule a Call</a>
+    </div>
+  </div>
+
+  <script>
+    const modal = document.getElementById("modal");
+    const downloadBtn = document.getElementById("downloadBtn");
+    const downloadBtnBottom = document.getElementById("downloadBtnBottom");
+    const downloadBtnStats = document.getElementById("downloadBtnStats");
+
+    function showModal() {
+      modal.style.display = "flex";
+    }
+
+    modal.addEventListener("click", (e) => {
+      if (e.target === modal) {
+        modal.style.display = "none";
+      }
+    });
+
+    downloadBtn.addEventListener("click", (e) => {
+      e.preventDefault();
+      showModal();
+    });
+
+    downloadBtnBottom.addEventListener("click", (e) => {
+      e.preventDefault();
+      showModal();
+    });
+
+    downloadBtnStats.addEventListener("click", (e) => {
+      e.preventDefault();
+      showModal();
+    });
+  </script>
+
+</body>
+</html>

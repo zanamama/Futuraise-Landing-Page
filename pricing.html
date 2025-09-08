@@ -1,0 +1,349 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Pricing | Futuraise</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --primary-purple: #6C3BFF;
+      --primary-purple-light: #F0ECFF;
+      --dark-gray: #1F2937;
+      --light-gray: #F9FAFB;
+      --white: #FFFFFF;
+      --text-gray: #4B5563;
+      --border: #D1D5DB;
+      --transition: all 0.3s ease;
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Inter', sans-serif;
+      background: var(--white);
+      color: var(--text-gray);
+      line-height: 1.7;
+      padding: 0;
+    }
+
+    .container {
+      max-width: 900px;
+      margin: 0 auto;
+      padding: 3rem 1.5rem;
+    }
+
+    h1, h2, h3 {
+      color: var(--dark-gray);
+    }
+
+    h1 {
+      font-size: 2.2rem;
+      margin-bottom: 1rem;
+      text-align: center;
+    }
+
+    h2 {
+      font-size: 1.6rem;
+      margin-top: 2.5rem;
+      margin-bottom: 1rem;
+      color: var(--primary-purple);
+      text-align: center;
+    }
+
+    p {
+      font-size: 1rem;
+      margin-bottom: 1rem;
+      text-align: center;
+    }
+
+    a {
+      color: var(--primary-purple);
+      text-decoration: none;
+      font-weight: 600;
+    }
+
+    a:hover {
+      text-decoration: underline;
+    }
+
+    /* Logo */
+    .logo {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-weight: 700;
+      color: var(--primary-purple);
+      font-size: 1.2rem;
+      margin-bottom: 2.5rem;
+      justify-content: center;
+    }
+
+    .logo img {
+      width: 30px;
+      height: 30px;
+    }
+
+/* Pricing Cards */
+.pricing-cards {
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+  margin: 2rem 0;
+  max-width: 800px;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+.pricing-card {
+  background: var(--light-gray);
+  border-radius: 12px;
+  padding: 1.5rem;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+  transition: all 0.3s ease;
+  border: 1px solid var(--border);
+  position: relative;
+  overflow: hidden;
+}
+
+.pricing-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 10px 20px rgba(0, 0, 0, 0.1);
+  border-color: var(--primary-purple);
+}
+
+.pricing-card::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 4px;
+  background: var(--primary-purple);
+  opacity: 0;
+  transition: all 0.3s ease;
+}
+
+.pricing-card:hover::before {
+  opacity: 1;
+}
+
+.plan-name {
+  font-size: 1.2rem;
+  font-weight: 600;
+  margin-bottom: 0.8rem;
+}
+
+.price {
+  font-size: 1.5rem;
+  font-weight: 700;
+  color: var(--primary-purple);
+  margin-bottom: 1rem;
+}
+
+.features {
+  list-style: none;
+  margin: 1rem 0;
+  padding: 0;
+}
+
+.features li {
+  margin: 0.6rem 0;
+  color: var(--text-gray);
+}
+
+/* Trust Section */
+.trust {
+  background: var(--primary-purple-light);
+  padding: 1.5rem;
+  border-radius: 12px;
+  text-align: center;
+  margin: 2.5rem 0;
+  font-weight: 500;
+  color: var(--dark-gray);
+}
+
+/* FAQ Accordion */
+.faq {
+  margin: 3rem 0;
+}
+
+.faq-question {
+  font-weight: 600;
+  color: var(--primary-purple);
+  cursor: pointer;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 0.8rem 0;
+  border-bottom: 1px solid var(--border);
+}
+
+.faq-answer {
+  padding: 0.8rem 0;
+  color: var(--text-gray);
+  display: none;
+}
+
+.faq-question.active .faq-answer {
+  display: block;
+}
+
+.icon {
+  width: 16px;
+  height: 16px;
+  border-top: 2px solid var(--primary-purple);
+  border-right: 2px solid var(--primary-purple);
+  transform: rotate(0deg);
+  transform-origin: center;
+  transition: all 0.3s ease;
+}
+
+.faq-question.active .icon {
+  transform: rotate(180deg);
+}
+
+    /* Footer */
+    footer {
+      text-align: center;
+      padding: 2.5rem 0;
+      margin-top: 3rem;
+      border-top: 1px solid var(--border);
+      color: #6B7280;
+      font-size: 0.95rem;
+    }
+
+    .footer-links {
+      margin: 1rem 0;
+      display: flex;
+      justify-content: center;
+      gap: 1.5rem;
+    }
+
+    .footer-links a {
+      color: #6B7280;
+      font-weight: 500;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <a href="index.html" class="logo">
+      <img src="favicon - Getfuturaise - Futuraise.png" alt="Futuraise Logo" />
+      <span>Futuraise</span>
+    </a>
+
+<!-- Pricing Cards -->
+<div class="pricing-cards">
+  <!-- Free App -->
+  <div class="pricing-card">
+    <div class="plan-name">Free App</div>
+    <div class="price">$0</div>
+    <ul class="features">
+      <li>Automation recommendations</li>
+      <li>Input area for your daily tasks</li>
+      <li>Guidance on where to automate</li>
+    </ul>
+    <a href="index.html" class="btn">Get Started Free</a>
+  </div>
+
+  <!-- Workflow Pack -->
+  <div class="pricing-card">
+    <div class="plan-name">Workflow Pack</div>
+    <div class="price">$12.99 (one-time)</div>
+    <ul class="features">
+      <li>5 pre-built, ready-to-import workflows</li>
+      <li>Download once, use forever</li>
+      <li>Compatible with n8n, Make, or Zapier</li>
+    </ul>
+    <a href="#" class="btn" id="buyWorkflowBtn">Purchase Workflow Pack</a>
+  </div>
+</div>
+
+<!-- Trust Section -->
+<div class="trust">
+  No subscriptions. No lock-in. Just useful tools.
+</div>
+
+<!-- FAQ Accordion -->
+<div class="faq">
+  <h2>Frequently Asked Questions</h2>
+  <div class="faq-item">
+    <div class="faq-question" onclick="toggleFAQ(this)">
+      How does the free app work?
+      <span class="icon"></span>
+    </div>
+    <div class="faq-answer">
+      Enter any repetitive task you do daily, and Futuraise recommends automation ideas and shows you where you’ll save time.
+    </div>
+  </div>
+  <div class="faq-item">
+    <div class="faq-question" onclick="toggleFAQ(this)">
+      What happens when I buy a workflow pack?
+      <span class="icon"></span>
+    </div>
+    <div class="faq-answer">
+      You’ll receive 5 JSON files that you can import directly into n8n, Make, or Zapier — no setup from scratch.
+    </div>
+  </div>
+  <div class="faq-item">
+    <div class="faq-question" onclick="toggleFAQ(this)">
+      Do I need technical skills?
+      <span class="icon"></span>
+    </div>
+    <div class="faq-answer">
+      Basic familiarity with your automation tool is enough. Our workflows are plug-and-play — just import and go.
+    </div>
+  </div>
+</div>
+
+<!-- CTA -->
+<div style="text-align: center; margin: 2rem 0;">
+  <p><strong>We can SHOW YOU - TEACH YOU - TRAIN YOU</strong></p>
+  <p>Schedule a call with us to get early access to workflow packs or discuss custom automation.</p>
+  <a href="https://cal.com/the-salary-coaches-dax8ar/15min" target="_blank" class="btn">Schedule a Call</a>
+</div>
+
+
+
+  <!-- Footer -->
+  <footer>
+    <div class="footer-links">
+      <a href="index.html">About</a>
+      <a href="mailto:support@futuraise.com">Contact</a>
+      <a href="privacy.html">Privacy Policy</a>
+    </div>
+    <p>© 2025 Futuraise. All rights reserved.</p>
+  </footer>
+
+  <!-- JavaScript for FAQ Toggle -->
+  <script>
+    function toggleFAQ(element) {
+      element.classList.toggle('active');
+    }
+
+    // Modal popup for purchase button
+    const modal = document.getElementById("modal");
+    const buyBtn = document.getElementById("buyWorkflowBtn");
+
+    function showModal() {
+      modal.style.display = "flex";
+    }
+
+    modal.addEventListener("click", (e) => {
+      if (e.target === modal) {
+        modal.style.display = "none";
+      }
+    });
+
+    buyBtn.addEventListener("click", (e) => {
+      e.preventDefault();
+      showModal();
+    });
+  </script>
+</body>
+</html>
